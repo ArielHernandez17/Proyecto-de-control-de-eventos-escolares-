@@ -1,0 +1,40 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:set var="base" value="${pageContext.request.contextPath}"/>
+<c:set var="u" value="${sessionScope.usuario}"/>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Eventos Académicos</title>
+    <link rel="stylesheet" href="${base}/assets/estilos.css">
+</head>
+<body>
+<header class="barra">
+    <a class="marca" href="${base}/eventos">Gestión de Eventos Académicos</a>
+    <c:if test="${not empty u}">
+        <nav>
+            <a href="${base}/eventos">Cartelera</a>
+            <c:if test="${u.rol == 'PARTICIPANTE'}"><a href="${base}/inscripciones">Mis inscripciones</a></c:if>
+            <c:if test="${u.gestor}">
+                <a href="${base}/gestion/eventos">Mis eventos</a>
+                <a href="${base}/gestion/reportes">Reportes</a>
+            </c:if>
+            <c:if test="${u.administrador}">
+                <a href="${base}/admin/panel">Panel</a>
+                <a href="${base}/admin/usuarios">Usuarios</a>
+            </c:if>
+            <a href="${base}/perfil"><c:out value="${u.nombre}"/></a>
+            <form method="post" action="${base}/logout">
+                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                <button class="enlace">Salir</button>
+            </form>
+        </nav>
+    </c:if>
+</header>
+<main>
+<c:if test="${not empty sessionScope.mensaje}">
+    <p class="aviso ${sessionScope.mensajeTipo}" role="status"><c:out value="${sessionScope.mensaje}"/></p>
+    <c:remove var="mensaje" scope="session"/>
+</c:if>
+<c:if test="${not empty error}"><p class="aviso error" role="alert"><c:out value="${error}"/></p></c:if>

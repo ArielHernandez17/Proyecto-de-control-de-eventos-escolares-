@@ -1,0 +1,10 @@
+G4: archivos que repiten la comprobación de sesión
+  ReportesServlet.java
+  PanelServlet.java
+  GestionEventosServlet.java
+  PerfilServlet.java
+  ParticipantesServlet.java
+  EventosServlet.java
+  InscripcionesServlet.java
+  UsuariosServlet.java
+Repeticiones: 13

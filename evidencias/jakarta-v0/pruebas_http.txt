@@ -1,0 +1,71 @@
+Fecha: 2026-12-08 00:09 (CDMX). Entorno del asistente: Ubuntu 24.04, Java 21, Tomcat 10.1, MariaDB 10.11, Connector/J 2.7.6. NO es el entorno de entrega (Windows, Tomcat 11, MariaDB 12.3, Maven).
+
+PASA  Anónimo redirigido a login en /eventos
+PASA  Anónimo redirigido a login en /perfil
+PASA  Anónimo redirigido a login en /inscripciones
+PASA  Anónimo redirigido a login en /gestion/eventos
+PASA  Anónimo redirigido a login en /gestion/participantes?evento=1
+PASA  Anónimo redirigido a login en /gestion/reportes
+PASA  Anónimo redirigido a login en /admin/panel
+PASA  Anónimo redirigido a login en /admin/usuarios
+PASA  POST sin token CSRF se rechaza (403)
+PASA  Contraseña incorrecta no inicia sesión
+PASA  Administrador inicia sesión
+      G7: id de sesión antes=49843D19… después=49843D19… cambió=False
+PASA  Organizador inicia sesión
+PASA  Participante inicia sesión
+PASA  Participante recibe 403 en /admin/panel
+PASA  Participante recibe 403 en /admin/usuarios
+PASA  Participante recibe 403 en /gestion/eventos
+PASA  Participante recibe 403 en /gestion/reportes
+PASA  Organizador recibe 403 en /admin/usuarios
+PASA  Vista /eventos responde 200
+PASA  Vista /perfil responde 200
+PASA  Vista /admin/panel responde 200
+PASA  Vista /admin/usuarios responde 200
+PASA  Vista /gestion/eventos responde 200
+PASA  Vista /gestion/eventos?nuevo responde 200
+PASA  Vista /gestion/reportes responde 200
+PASA  Vista /gestion/participantes?evento=1 responde 200
+PASA  Vista /eventos responde 200
+PASA  Vista /eventos?id=1 responde 200
+PASA  Vista /inscripciones responde 200
+PASA  Acentos correctos en encabezado y pie
+PASA  Cartelera muestra publicados y oculta borradores
+PASA  Borrador no accesible por URL directa
+PASA  Búsqueda filtra
+PASA  Intento de inyección SQL no devuelve datos
+PASA  Parámetro no numérico se maneja sin error 500
+PASA  Organizador crea evento
+PASA  Texto del usuario se escapa (XSS)
+PASA  Rechaza fin que no es posterior al inicio
+PASA  Organizador edita su evento
+PASA  Publica evento
+PASA  Despublica evento
+PASA  Elimina evento sin inscripciones
+PASA  Participante se inscribe
+PASA  Impide inscripción duplicada
+PASA  Registro y acceso de participante 1
+PASA  Registro y acceso de participante 2
+PASA  Ocupa el último lugar
+PASA  Respeta el cupo máximo
+PASA  No puede cancelar la inscripción de otra persona
+PASA  Cancela su inscripción
+PASA  El lugar liberado se puede ocupar
+PASA  No elimina evento con inscripciones
+PASA  No registra asistencia antes del inicio
+PASA  Impide asistencia duplicada
+PASA  Concurrencia: solo una de 6 inscripciones simultáneas obtiene el lugar
+PASA  Exporta CSV de asistencia
+PASA  Reporte eventos responde 200
+PASA  Reporte participantes responde 200
+PASA  Reporte inscripciones responde 200
+PASA  Reporte asistencia responde 200
+PASA  Administrador crea cuenta
+PASA  Organizador no modifica eventos ajenos
+PASA  Cambia contraseña
+PASA  Entra con la contraseña nueva
+PASA  Cerrar sesión invalida el acceso
+FALLA G7: el identificador de sesión cambia al iniciar sesión
+
+Total 66  pasan 65  fallan 1

@@ -1,0 +1,9 @@
+Fecha: 2026-12-08 00:08 (CDMX). Entorno del asistente: Ubuntu 24.04, Java 21, Tomcat 10.1, MariaDB 10.11, Connector/J 2.7.6. NO es el entorno de entrega (Windows, Tomcat 11, MariaDB 12.3, Maven).
+G1: contraseñas legibles en la línea base
++-------------------------+---------------+
+| correo                  | password      |
++-------------------------+---------------+
+| admin@demo.local        | Demo2026!     |
+| organizador@demo.local  | Demo2026!     |
+| participante@demo.local | OtraClave2026 |
++-------------------------+---------------+
