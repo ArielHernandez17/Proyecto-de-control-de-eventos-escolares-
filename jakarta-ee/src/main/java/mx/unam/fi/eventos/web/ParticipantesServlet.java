@@ -5,7 +5,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import mx.unam.fi.eventos.usuarios.Usuario;
 import mx.unam.fi.eventos.asistencia.AsistenciaServicio;
 import mx.unam.fi.eventos.comun.ReglaNegocioException;
@@ -22,17 +21,7 @@ public class ParticipantesServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isGestor()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        Usuario usuario = Web.usuario(req);
         try {
             int id = Web.entero(req, "evento");
             req.setAttribute("evento", eventos.paraAdministrar(id, usuario));
@@ -46,17 +35,7 @@ public class ParticipantesServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isGestor()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        Usuario usuario = Web.usuario(req);
         String destino = "/gestion/participantes?evento=" + Web.entero(req, "evento");
         if ("cancelar".equals(req.getParameter("accion"))) {
             Web.operar(req, resp, destino, "Inscripción cancelada.",

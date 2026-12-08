@@ -5,7 +5,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import mx.unam.fi.eventos.usuarios.Usuario;
 import mx.unam.fi.eventos.comun.ReglaNegocioException;
 import mx.unam.fi.eventos.usuarios.Rol;
@@ -19,17 +18,6 @@ public class UsuariosServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isAdministrador()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
         req.setAttribute("usuarios", servicio.todos());
         req.setAttribute("roles", Rol.values());
         Web.vista(req, resp, "usuarios");
@@ -37,17 +25,7 @@ public class UsuariosServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isAdministrador()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        Usuario usuario = Web.usuario(req);
         if ("crear".equals(req.getParameter("accion"))) {
             Web.operar(req, resp, "/admin/usuarios", "Cuenta creada.", () -> servicio.crear(rol(req),
                     req.getParameter("nombre"), req.getParameter("apellidos"), req.getParameter("correo"),

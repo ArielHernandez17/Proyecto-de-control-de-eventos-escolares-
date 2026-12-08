@@ -4,6 +4,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import mx.unam.fi.eventos.comun.ReglaNegocioException;
+import mx.unam.fi.eventos.usuarios.Usuario;
 
 import java.io.IOException;
 
@@ -15,6 +16,11 @@ public final class Web {
     }
 
     private Web() {
+    }
+
+    /** Usuario ya validado por FiltroAutenticacion. */
+    public static Usuario usuario(HttpServletRequest req) {
+        return (Usuario) req.getSession().getAttribute("usuario");
     }
 
     public static int entero(HttpServletRequest req, String nombre) {

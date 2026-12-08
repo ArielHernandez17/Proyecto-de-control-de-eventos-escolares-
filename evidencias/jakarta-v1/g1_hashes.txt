@@ -1,0 +1,9 @@
+Fecha: 2026-12-08 00:09 (CDMX). Entorno del asistente: Ubuntu 24.04, Java 21, Tomcat 10.1, MariaDB 10.11, Connector/J 2.7.6. NO es el entorno de entrega (Windows, Tomcat 11, MariaDB 12.3, Maven).
+G1 corregido: solo hashes BCrypt
++-------------------------+--------------------------------------------------------------+
+| correo                  | password                                                     |
++-------------------------+--------------------------------------------------------------+
+| admin@demo.local        | $2a$10$YmR0qIpKPaMiPUO7TTRsh.4eEqgmJi4g7QffUQFrYpQnpQjyaYWdK |
+| organizador@demo.local  | $2a$10$YmR0qIpKPaMiPUO7TTRsh.4eEqgmJi4g7QffUQFrYpQnpQjyaYWdK |
+| participante@demo.local | $2a$12$c0Q2HTRdlwbZGH7QPFJlbOBd1yqJuGkLW7joK0lVICaK9DTKW6tAu |
++-------------------------+--------------------------------------------------------------+

@@ -28,7 +28,9 @@ public class LoginServlet extends HttpServlet {
             Web.vista(req, resp, "login");
             return;
         }
-        // G7 (línea base v0): se conserva el mismo identificador de sesión tras autenticar.
+        // Corrección de G7: se rota el identificador para impedir la fijación de sesión.
+        req.getSession();
+        req.changeSessionId();
         req.getSession().setAttribute("usuario", usuario.get());
         Web.redirigir(req, resp, "/eventos");
     }

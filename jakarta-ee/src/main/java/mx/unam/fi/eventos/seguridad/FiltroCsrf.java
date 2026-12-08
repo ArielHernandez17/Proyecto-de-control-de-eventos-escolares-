@@ -2,7 +2,6 @@ package mx.unam.fi.eventos.seguridad;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.HttpFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,7 +14,6 @@ import java.security.SecureRandom;
 import java.util.Base64;
 
 /** Exige en cada POST el token guardado en la sesión y añade encabezados de seguridad. */
-@WebFilter("/*")
 public class FiltroCsrf extends HttpFilter {
     private static final SecureRandom ALEATORIO = new SecureRandom();
 

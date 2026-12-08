@@ -182,6 +182,11 @@ comprobar("Organizador no modifica eventos ajenos", "sus propios eventos" in cue
 _, cuerpo = part.post("/perfil", {"actual": CLAVE, "nueva": "OtraClave2026"})
 comprobar("Cambia contraseña", "Contraseña actualizada" in cuerpo)
 comprobar("Entra con la contraseña nueva", Cliente().entrar("participante@demo.local", "OtraClave2026")[0] == 302)
+lista = admin.pedir("/admin/usuarios")[2]
+fila = lista[lista.index("org2@demo.local"):]
+id_org2 = re.search(r'name="id" value="(\d+)"', fila).group(1)
+admin.post("/admin/usuarios", {"id": id_org2, "rol": "ORGANIZADOR"})
+comprobar("Una cuenta desactivada pierde el acceso de inmediato", org2.pedir("/gestion/eventos")[0] == 302)
 part.post("/logout", {})
 comprobar("Cerrar sesión invalida el acceso", part.pedir("/inscripciones")[0] == 302)
 comprobar("G7: el identificador de sesión cambia al iniciar sesión", resultados_g7)

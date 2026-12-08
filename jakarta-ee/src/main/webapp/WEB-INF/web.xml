@@ -3,6 +3,22 @@
     <display-name>Gestión de Eventos Académicos</display-name>
     <request-character-encoding>UTF-8</request-character-encoding>
     <response-character-encoding>UTF-8</response-character-encoding>
+    <filter>
+        <filter-name>FiltroCsrf</filter-name>
+        <filter-class>mx.unam.fi.eventos.seguridad.FiltroCsrf</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>FiltroCsrf</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter>
+        <filter-name>FiltroAutenticacion</filter-name>
+        <filter-class>mx.unam.fi.eventos.seguridad.FiltroAutenticacion</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>FiltroAutenticacion</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
     <session-config>
         <session-timeout>30</session-timeout>
         <cookie-config><http-only>true</http-only></cookie-config>

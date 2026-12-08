@@ -5,7 +5,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import mx.unam.fi.eventos.usuarios.Usuario;
 import mx.unam.fi.eventos.eventos.EventoServicio;
 import mx.unam.fi.eventos.eventos.FiltroEventos;
@@ -24,17 +23,7 @@ public class ReportesServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isGestor()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        Usuario usuario = Web.usuario(req);
         String pedido = req.getParameter("tipo");
         String tipo = pedido != null && TIPOS.contains(pedido) ? pedido : "eventos";
         Reporte reporte = reportes.generar(tipo, Web.entero(req, "evento"), usuario);

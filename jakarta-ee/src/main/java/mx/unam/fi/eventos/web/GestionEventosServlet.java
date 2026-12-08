@@ -5,7 +5,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import mx.unam.fi.eventos.usuarios.Usuario;
 import mx.unam.fi.eventos.comun.ReglaNegocioException;
 import mx.unam.fi.eventos.eventos.Evento;
@@ -22,17 +21,7 @@ public class GestionEventosServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isGestor()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        Usuario usuario = Web.usuario(req);
         try {
             if (req.getParameter("nuevo") != null) {
                 formulario(req, resp, new Evento());
@@ -52,17 +41,7 @@ public class GestionEventosServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // G4 (línea base): comprobación de sesión copiada en cada Servlet.
-        HttpSession sesion = req.getSession(false);
-        Usuario usuario = sesion == null ? null : (Usuario) sesion.getAttribute("usuario");
-        if (usuario == null) {
-            Web.redirigir(req, resp, "/login");
-            return;
-        }
-        if (!usuario.isGestor()) {
-            resp.sendError(HttpServletResponse.SC_FORBIDDEN);
-            return;
-        }
+        Usuario usuario = Web.usuario(req);
         String accion = String.valueOf(req.getParameter("accion"));
         String destino = "/gestion/eventos";
         switch (accion) {
