@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Mi perfil</h1>
+<dl class="ficha">
+    <dt>Nombre</dt><dd th:text="${u.nombreCompleto}"></dd>
+    <dt>Correo</dt><dd th:text="${u.correo}"></dd>
+    <dt>Rol</dt><dd th:text="${u.rol}"></dd>
+</dl>
+<section class="caja">
+    <h2>Cambiar contraseña</h2>
+    <form method="post" th:action="@{/perfil}">
+        <label>Contraseña actual <input type="password" name="actual" required></label>
+        <label>Nueva contraseña <input type="password" name="nueva" minlength="8" maxlength="72" required></label>
+        <button>Actualizar</button>
+    </form>
+</section>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

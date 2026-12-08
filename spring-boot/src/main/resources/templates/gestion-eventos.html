@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Administración de eventos</h1>
+<p><a class="boton" th:href="@{/gestion/eventos(nuevo='si')}">Nuevo evento</a></p>
+<form class="filtros" method="get" th:action="@{/gestion/eventos}"><input name="q" placeholder="Buscar" th:value="${q}"><button>Buscar</button></form>
+<div class="tabla"><table>
+    <thead><tr><th>Evento</th><th>Inicio</th><th>Situación</th><th>Inscritos</th><th>Acciones</th></tr></thead>
+    <tbody>
+    <tr th:each="e : ${eventos}">
+        <td th:text="${e.titulo}"></td>
+        <td th:text="${e.inicioTexto}"></td>
+        <td th:text="${e.situacion}"></td>
+        <td th:text="|${e.inscritos} / ${e.cupoMaximo}|"></td>
+        <td><div class="acciones">
+            <a th:href="@{/gestion/participantes(evento=${e.id})}">Participantes</a>
+            <a th:unless="${e.cancelado}" th:href="@{/gestion/eventos(editar=${e.id})}">Editar</a>
+            <form th:if="${!e.cancelado and !e.finalizado}" method="post" th:action="@{/gestion/eventos}">
+                <input type="hidden" name="id" th:value="${e.id}">
+                <button name="accion" th:value="${e.publicado} ? 'despublicar' : 'publicar'"
+                        th:text="${e.publicado} ? 'Despublicar' : 'Publicar'"></button>
+                <button name="accion" value="cancelar" class="peligro">Cancelar</button>
+            </form>
+            <form th:if="${e.inscritos == 0}" method="post" th:action="@{/gestion/eventos}">
+                <input type="hidden" name="id" th:value="${e.id}">
+                <button name="accion" value="eliminar" class="peligro">Eliminar</button>
+            </form>
+        </div></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(eventos)}"><td colspan="5">No hay eventos.</td></tr>
+    </tbody>
+</table></div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

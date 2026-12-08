@@ -1,5 +1,6 @@
 """Pruebas de punta a punta por HTTP. Requiere la aplicación en marcha y datos recién cargados.
 
+Sirve para las dos versiones: Jakarta (8080) y Spring Boot (http://localhost:8081/eventos).
 Uso:  python pruebas/humo.py [URL_BASE]     (solo biblioteca estándar)
 Modifica datos: vuelva a ejecutar schema.sql y data.sql antes de repetirlas.
 """
@@ -71,8 +72,9 @@ for ruta in PROTEGIDAS:
 
 estado, _, cuerpo = anonimo.pedir("/login", {"correo": "admin@demo.local", "password": CLAVE})
 comprobar("POST sin token CSRF se rechaza (403)", estado == 403)
-estado, _, _ = Cliente().entrar("admin@demo.local", "incorrecta")
-comprobar("Contraseña incorrecta no inicia sesión", estado == 200)
+intruso = Cliente()
+intruso.entrar("admin@demo.local", "incorrecta")
+comprobar("Contraseña incorrecta no inicia sesión", intruso.pedir("/perfil")[0] == 302)
 
 estado, antes, despues = admin.entrar("admin@demo.local")
 comprobar("Administrador inicia sesión", estado == 302)

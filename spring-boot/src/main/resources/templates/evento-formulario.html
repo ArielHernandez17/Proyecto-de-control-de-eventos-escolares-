@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<section class="caja ancha">
+    <h1 th:text="${datos.id() == 0} ? 'Nuevo evento' : 'Editar evento'"></h1>
+    <form method="post" th:action="@{/gestion/eventos}">
+        <input type="hidden" name="accion" value="guardar">
+        <input type="hidden" name="id" th:value="${datos.id()}">
+        <label>Título <input name="titulo" maxlength="150" required th:value="${datos.titulo()}"></label>
+        <label>Descripción <textarea name="descripcion" maxlength="1000" rows="4" required th:text="${datos.descripcion()}"></textarea></label>
+        <label>Categoría
+            <select name="categoria" required>
+                <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"
+                        th:selected="${c.id == datos.categoriaId()}"></option>
+            </select>
+        </label>
+        <label>Ubicación <input name="ubicacion" maxlength="150" required th:value="${datos.ubicacion()}"></label>
+        <label>Inicio <input type="datetime-local" name="inicio" required
+            th:value="${datos.inicio() != null ? #temporals.format(datos.inicio(), 'yyyy-MM-dd''T''HH:mm') : ''}"></label>
+        <label>Fin <input type="datetime-local" name="fin" required
+            th:value="${datos.fin() != null ? #temporals.format(datos.fin(), 'yyyy-MM-dd''T''HH:mm') : ''}"></label>
+        <label>Cupo máximo <input type="number" name="cupo" min="1" required th:value="${datos.cupo() > 0 ? datos.cupo() : ''}"></label>
+        <button>Guardar</button> <a th:href="@{/gestion/eventos}">Cancelar</a>
+    </form>
+</section>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

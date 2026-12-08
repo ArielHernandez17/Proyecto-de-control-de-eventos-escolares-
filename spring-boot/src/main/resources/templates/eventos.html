@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Cartelera de eventos</h1>
+<form class="filtros" method="get" th:action="@{/eventos}">
+    <input name="q" placeholder="Buscar por título o lugar" th:value="${q}">
+    <select name="categoria">
+        <option value="">Todas las categorías</option>
+        <option th:each="c : ${categorias}" th:value="${c.id}" th:text="${c.nombre}"
+                th:selected="${c.id == categoriaElegida}"></option>
+    </select>
+    <label class="linea"><input type="checkbox" name="proximos" th:checked="${proximos}"> Solo próximos</label>
+    <button>Filtrar</button>
+</form>
+<p th:if="${#lists.isEmpty(eventos)}">No hay eventos que coincidan.</p>
+<div class="tarjetas">
+    <article class="tarjeta" th:each="e : ${eventos}">
+        <span class="categoria" th:text="${e.categoria.nombre}"></span>
+        <h2><a th:href="@{/eventos(id=${e.id})}" th:text="${e.titulo}"></a></h2>
+        <p><span th:text="${e.inicioTexto}"></span><br><span th:text="${e.ubicacion}"></span></p>
+        <p><span th:class="'estado ' + (${e.situacion == 'Disponible'} ? 'si' : 'no')" th:text="${e.situacion}"></span>
+            <span th:text="|${e.disponibles} de ${e.cupoMaximo} lugares|"></span></p>
+        <progress th:value="${e.inscritos}" th:max="${e.cupoMaximo}"></progress>
+    </article>
+</div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

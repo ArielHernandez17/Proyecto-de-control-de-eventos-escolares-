@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Reportes</h1>
+<form class="filtros" method="get" th:action="@{/gestion/reportes}">
+    <select name="tipo">
+        <option th:each="t : ${tipos}" th:value="${t}" th:text="${t}" th:selected="${t == tipo}"></option>
+    </select>
+    <select name="evento">
+        <option value="">Todos los eventos</option>
+        <option th:each="e : ${eventos}" th:value="${e.id}" th:text="${e.titulo}" th:selected="${e.id == eventoElegido}"></option>
+    </select>
+    <button>Consultar</button>
+    <button name="formato" value="csv">Exportar CSV</button>
+</form>
+<div class="tabla"><table>
+    <thead><tr><th th:each="h : ${reporte.encabezados()}" th:text="${h}"></th></tr></thead>
+    <tbody>
+    <tr th:each="fila : ${reporte.filas()}"><td th:each="celda : ${fila}" th:text="${celda}"></td></tr>
+    </tbody>
+</table></div>
+<p th:if="${#lists.isEmpty(reporte.filas())}">Sin resultados.</p>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Usuarios</h1>
+<div class="tabla"><table>
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Rol y estado</th></tr></thead>
+    <tbody>
+    <tr th:each="x : ${usuarios}">
+        <td th:text="${x.nombreCompleto}"></td>
+        <td th:text="${x.correo}"></td>
+        <td>
+            <span th:if="${x.id == u.id}" th:text="|${x.rol} (su cuenta)|"></span>
+            <form th:unless="${x.id == u.id}" method="post" class="filtros" th:action="@{/admin/usuarios}">
+                <input type="hidden" name="id" th:value="${x.id}">
+                <select name="rol"><option th:each="r : ${roles}" th:text="${r}" th:selected="${x.rol == r}"></option></select>
+                <label class="linea"><input type="checkbox" name="activo" th:checked="${x.activo}"> Activo</label>
+                <button>Guardar</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table></div>
+<section class="caja">
+    <h2>Nueva cuenta</h2>
+    <form method="post" th:action="@{/admin/usuarios}">
+        <input type="hidden" name="accion" value="crear">
+        <label>Nombre <input name="nombre" maxlength="80" required></label>
+        <label>Apellidos <input name="apellidos" maxlength="120" required></label>
+        <label>Correo <input type="email" name="correo" maxlength="150" required></label>
+        <label>Contraseña inicial <input type="password" name="password" minlength="8" maxlength="72" required></label>
+        <label>Rol <select name="rol"><option th:each="r : ${roles}" th:text="${r}"></option></select></label>
+        <button>Crear</button>
+    </form>
+</section>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

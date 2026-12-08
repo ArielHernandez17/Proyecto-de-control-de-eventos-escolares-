@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<span class="categoria" th:text="${evento.categoria.nombre}"></span>
+<h1 th:text="${evento.titulo}"></h1>
+<p th:text="${evento.descripcion}"></p>
+<dl class="ficha">
+    <dt>Inicio</dt><dd th:text="${evento.inicioTexto}"></dd>
+    <dt>Fin</dt><dd th:text="${evento.finTexto}"></dd>
+    <dt>Ubicación</dt><dd th:text="${evento.ubicacion}"></dd>
+    <dt>Organiza</dt><dd th:text="${evento.organizador.nombreCompleto}"></dd>
+    <dt>Disponibilidad</dt><dd th:text="|${evento.disponibles} de ${evento.cupoMaximo} lugares|"></dd>
+    <dt>Situación</dt><dd th:text="${evento.situacion}"></dd>
+</dl>
+<th:block th:if="${u.participante}">
+    <p th:if="${inscripcion != null and inscripcion.confirmada}" class="aviso ok">Ya está inscrito en este evento.</p>
+    <th:block th:unless="${inscripcion != null and inscripcion.confirmada}">
+        <form th:if="${evento.publicado and !evento.iniciado and evento.disponibles > 0}" method="post" th:action="@{/inscripciones}">
+            <input type="hidden" name="evento" th:value="${evento.id}">
+            <button>Inscribirme</button>
+        </form>
+        <p th:unless="${evento.publicado and !evento.iniciado and evento.disponibles > 0}">Las inscripciones no están disponibles.</p>
+    </th:block>
+</th:block>
+<p><a th:href="@{/eventos}">Volver a la cartelera</a></p>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

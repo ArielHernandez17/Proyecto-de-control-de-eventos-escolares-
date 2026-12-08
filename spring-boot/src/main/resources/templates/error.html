@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body><main><section class="caja">
+    <h1 th:text="${status == 403} ? 'Acceso denegado' : (${status == 404} ? 'Página no encontrada' : 'Ocurrió un error')"></h1>
+    <p th:text="|No fue posible completar la solicitud (código ${status}).|"></p>
+    <p><a th:href="@{/eventos}">Volver al inicio</a></p>
+</section></main></body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestión de Eventos Académicos</title>
+    <link rel="stylesheet" th:href="@{/assets/estilos.css}">
+</head>
+<body>
+<header class="barra" th:fragment="barra">
+    <a class="marca" th:href="@{/eventos}">Gestión de Eventos Académicos</a>
+    <nav th:if="${u != null}">
+        <a th:href="@{/eventos}">Cartelera</a>
+        <a th:if="${u.participante}" th:href="@{/inscripciones}">Mis inscripciones</a>
+        <a th:if="${u.gestor}" th:href="@{/gestion/eventos}">Mis eventos</a>
+        <a th:if="${u.gestor}" th:href="@{/gestion/reportes}">Reportes</a>
+        <a th:if="${u.administrador}" th:href="@{/admin/panel}">Panel</a>
+        <a th:if="${u.administrador}" th:href="@{/admin/usuarios}">Usuarios</a>
+        <a th:href="@{/perfil}" th:text="${u.nombre}">Perfil</a>
+        <form method="post" th:action="@{/logout}"><button class="enlace">Salir</button></form>
+    </nav>
+</header>
+<div th:fragment="avisos">
+    <p th:if="${mensaje != null}" th:class="'aviso ' + ${mensajeTipo}" th:text="${mensaje}" role="status"></p>
+    <p th:if="${error != null}" class="aviso error" th:text="${error}" role="alert"></p>
+</div>
+<footer th:fragment="pie">Proyecto académico · Ingeniería en Computación · Datos de demostración</footer>
+</body>
+</html>

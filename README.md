@@ -3,7 +3,8 @@
 Proyecto Integrador Final, Temas Especiales de Programación 2 (Programación Web Avanzada),
 Ingeniería en Computación, Facultad de Ingeniería, UNAM.
 
-**Estado: alfa 0.1.** Existe la versión Jakarta EE. Spring Boot, auditoría de olores e informe PIF están pendientes.
+**Estado: alfa 0.2.** Jakarta EE funciona. Spring Boot está escrito pero **aún sin compilar ni probar**.
+Auditoría de olores e informe PIF están pendientes.
 
 Módulos: usuarios y roles, eventos, inscripciones con cupo, asistencia, panel y reportes CSV.
 
@@ -22,6 +23,16 @@ Internet para descargar dependencias; el uso normal no.
 6. **Detener:** Ctrl+C en la terminal.
 
 Community no despliega en Tomcat desde el IDE; por eso se usa el script.
+
+## Spring Boot
+Usa la misma base y el mismo `config-local.ps1` (no necesita Tomcat externo).
+1. Compilar y probar: `mvn -f spring-boot/pom.xml clean package`
+2. Ejecutar: `powershell -ExecutionPolicy Bypass -File scripts/ejecutar-spring.ps1`
+3. Abrir http://localhost:8081/eventos
+4. Pruebas de punta a punta (datos recién cargados): `python pruebas/humo.py http://localhost:8081/eventos`
+
+Desde IntelliJ Community: abra `spring-boot/pom.xml` como proyecto Maven, ejecute `EventosApplication` y
+defina en la configuración de ejecución `EVENTOS_DB_URL`, `EVENTOS_DB_USER` y `EVENTOS_DB_PASSWORD`.
 
 ## Cuentas de demostración (contraseña `Demo2026!`)
 `admin@demo.local`, `organizador@demo.local`, `participante@demo.local`

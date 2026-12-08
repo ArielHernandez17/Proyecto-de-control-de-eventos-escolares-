@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Panel administrativo</h1>
+<div class="tarjetas">
+    <div class="tarjeta indicador" th:each="d : ${indicadores}"><strong th:text="${d.value}"></strong><span th:text="${d.key}"></span></div>
+</div>
+<h2>Actividad reciente</h2>
+<div class="tabla"><table>
+    <thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Registro</th></tr></thead>
+    <tbody>
+    <tr th:each="a : ${actividad}"><td th:text="${a.fechaTexto}"></td><td th:text="${a.correo}"></td><td th:text="${a.accion}"></td><td th:text="${a.registro}"></td></tr>
+    <tr th:if="${#lists.isEmpty(actividad)}"><td colspan="4">Sin actividad todavía.</td></tr>
+    </tbody>
+</table></div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

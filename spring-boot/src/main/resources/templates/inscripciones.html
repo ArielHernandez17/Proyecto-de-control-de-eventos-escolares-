@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: cabeza}"></head>
+<body>
+<header th:replace="~{fragmentos :: barra}"></header>
+<main>
+<div th:replace="~{fragmentos :: avisos}"></div>
+<h1>Mis inscripciones</h1>
+<div class="tabla"><table>
+    <thead><tr><th>Evento</th><th>Fecha del evento</th><th>Estado</th><th>Asistencia</th><th></th></tr></thead>
+    <tbody>
+    <tr th:each="i : ${inscripciones}">
+        <td><a th:href="@{/eventos(id=${i.evento.id})}" th:text="${i.evento.titulo}"></a></td>
+        <td th:text="${i.evento.inicioTexto}"></td>
+        <td th:text="${i.estado}"></td>
+        <td th:text="${i.asistio} ? 'Registrada' : '—'"></td>
+        <td><form th:if="${i.confirmada and !i.asistio}" method="post" th:action="@{/inscripciones}">
+            <input type="hidden" name="accion" value="cancelar">
+            <input type="hidden" name="id" th:value="${i.id}">
+            <button class="peligro">Cancelar</button>
+        </form></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(inscripciones)}"><td colspan="5">Aún no tiene inscripciones.</td></tr>
+    </tbody>
+</table></div>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
