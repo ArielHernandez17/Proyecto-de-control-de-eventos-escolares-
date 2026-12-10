@@ -37,5 +37,5 @@ public class Inscripcion {
     public String getFecha() { return fecha; }
     public String getInicioEvento() { return inicioEvento; }
     public boolean isAsistio() { return asistio; }
-    public boolean isConfirmada() { return "CONFIRMADA".equals(estado); }
+    public boolean isConfirmada() { return EstadoInscripcion.CONFIRMADA.equals(estado); }
 }

@@ -9,6 +9,7 @@ import mx.unam.fi.eventos.eventos.negocio.EventoServicio;
 import mx.unam.fi.eventos.eventos.persistencia.Evento;
 import mx.unam.fi.eventos.eventos.persistencia.EventoRepository;
 import mx.unam.fi.eventos.inscripciones.persistencia.Inscripcion;
+import mx.unam.fi.eventos.inscripciones.persistencia.EstadoInscripcion;
 import mx.unam.fi.eventos.inscripciones.persistencia.InscripcionRepository;
 import mx.unam.fi.eventos.usuarios.persistencia.Usuario;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class InscripcionServicio {
         Validar.que(!evento.isIniciado(), "El evento ya comenzó.");
         Optional<Inscripcion> previa = inscripciones.findByEventoIdAndUsuarioId(eventoId, usuario.getId());
         Validar.que(previa.isEmpty() || !previa.get().isConfirmada(), "Ya está inscrito en este evento.");
-        Validar.que(inscripciones.countByEventoIdAndEstado(eventoId, "CONFIRMADA") < evento.getCupoMaximo(),
+        Validar.que(inscripciones.countByEventoIdAndEstado(eventoId, EstadoInscripcion.CONFIRMADA) < evento.getCupoMaximo(),
                 "No quedan lugares disponibles.");
         Inscripcion inscripcion = previa.orElseGet(() -> new Inscripcion(evento, usuario));
         inscripcion.reactivar();

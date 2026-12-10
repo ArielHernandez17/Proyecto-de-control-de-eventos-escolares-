@@ -17,10 +17,12 @@ import org.springframework.security.web.access.intercept.AuthorizationFilter;
  */
 @Configuration
 public class ConfiguracionSeguridad {
+    /** Costo de BCrypt para contraseñas nuevas (2^12 iteraciones). */
+    static final int COSTO_BCRYPT = 12;
 
     @Bean
     PasswordEncoder codificador() {
-        return new BCryptPasswordEncoder(12);
+        return new BCryptPasswordEncoder(COSTO_BCRYPT);
     }
 
     @Bean

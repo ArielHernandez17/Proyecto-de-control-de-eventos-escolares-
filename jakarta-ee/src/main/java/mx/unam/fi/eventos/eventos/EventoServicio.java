@@ -75,7 +75,7 @@ public class EventoServicio {
             Evento evento = propio(con, id, usuario);
             Validar.que(!evento.isCancelado(), "El evento está cancelado.");
             Validar.que(!publicar || !evento.isFinalizado(), "No se puede publicar un evento finalizado.");
-            dao.cambiarEstado(con, id, publicar ? "PUBLICADO" : "BORRADOR");
+            dao.cambiarEstado(con, id, publicar ? EstadoEvento.PUBLICADO : EstadoEvento.BORRADOR);
             Auditoria.registrar(con, usuario.getId(), publicar ? "PUBLICAR" : "DESPUBLICAR", "evento", id);
             return null;
         });
@@ -85,7 +85,7 @@ public class EventoServicio {
         BaseDatos.transaccion(con -> {
             Evento evento = propio(con, id, usuario);
             Validar.que(!evento.isFinalizado(), "No se puede cancelar un evento finalizado.");
-            dao.cambiarEstado(con, id, "CANCELADO");
+            dao.cambiarEstado(con, id, EstadoEvento.CANCELADO);
             Auditoria.registrar(con, usuario.getId(), "CANCELAR_EVENTO", "evento", id);
             return null;
         });

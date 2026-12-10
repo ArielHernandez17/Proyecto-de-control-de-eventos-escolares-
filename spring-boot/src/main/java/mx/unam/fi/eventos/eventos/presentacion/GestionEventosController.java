@@ -1,7 +1,5 @@
 package mx.unam.fi.eventos.eventos.presentacion;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeParseException;
 import mx.unam.fi.eventos.comun.Mensajes;
 import mx.unam.fi.eventos.comun.ReglaNegocioException;
 import mx.unam.fi.eventos.eventos.negocio.DatosEvento;
@@ -13,6 +11,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -47,18 +46,11 @@ public class GestionEventosController {
     }
 
     @PostMapping(value = "/gestion/eventos", params = "accion=guardar")
-    public String guardar(@AuthenticationPrincipal UsuarioPrincipal principal, @RequestParam("id") int id,
-                          @RequestParam("titulo") String titulo, @RequestParam("descripcion") String descripcion,
-                          @RequestParam("ubicacion") String ubicacion,
-                          @RequestParam(name = "categoria", required = false) Integer categoria,
-                          @RequestParam(name = "cupo", required = false) Integer cupo,
-                          @RequestParam("inicio") String inicio, @RequestParam("fin") String fin,
-                          Model modelo, RedirectAttributes atributos) {
-        DatosEvento datos = new DatosEvento(id, titulo, descripcion, ubicacion, Mensajes.numero(categoria),
-                Mensajes.numero(cupo), null, null);
+    public String guardar(@AuthenticationPrincipal UsuarioPrincipal principal,
+                          @ModelAttribute FormularioEvento entrada, Model modelo, RedirectAttributes atributos) {
+        DatosEvento datos = entrada.sinFechas();
         try {
-            datos = new DatosEvento(id, titulo, descripcion, ubicacion, datos.categoriaId(), datos.cupo(),
-                    fecha(inicio), fecha(fin));
+            datos = entrada.aDatos();
             servicio.guardar(datos, principal.usuario());
         } catch (ReglaNegocioException e) {
             modelo.addAttribute("error", e.getMessage());
@@ -94,14 +86,6 @@ public class GestionEventosController {
                            RedirectAttributes atributos) {
         return Mensajes.operar(atributos, LISTA, "Evento eliminado.",
                 () -> servicio.eliminar(id, principal.usuario()));
-    }
-
-    private static LocalDateTime fecha(String valor) {
-        try {
-            return valor == null || valor.isBlank() ? null : LocalDateTime.parse(valor);
-        } catch (DateTimeParseException e) {
-            throw new ReglaNegocioException("La fecha no tiene un formato válido.");
-        }
     }
 
     private String formulario(Model modelo, DatosEvento datos) {

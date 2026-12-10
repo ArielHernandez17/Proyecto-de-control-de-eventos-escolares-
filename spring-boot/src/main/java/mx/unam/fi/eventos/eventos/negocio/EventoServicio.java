@@ -8,7 +8,9 @@ import mx.unam.fi.eventos.comun.Validar;
 import mx.unam.fi.eventos.eventos.persistencia.Categoria;
 import mx.unam.fi.eventos.eventos.persistencia.CategoriaRepository;
 import mx.unam.fi.eventos.eventos.persistencia.Evento;
+import mx.unam.fi.eventos.eventos.persistencia.EstadoEvento;
 import mx.unam.fi.eventos.eventos.persistencia.EventoRepository;
+import mx.unam.fi.eventos.inscripciones.persistencia.EstadoInscripcion;
 import mx.unam.fi.eventos.inscripciones.persistencia.InscripcionRepository;
 import mx.unam.fi.eventos.usuarios.persistencia.Usuario;
 import org.springframework.stereotype.Service;
@@ -86,7 +88,7 @@ public class EventoServicio {
             eventos.bloquear(datos.id());
             evento = propio(datos.id(), usuario);
             Validar.que(!evento.isCancelado(), "Un evento cancelado no se puede modificar.");
-            long ocupados = inscripciones.countByEventoIdAndEstado(datos.id(), "CONFIRMADA");
+            long ocupados = inscripciones.countByEventoIdAndEstado(datos.id(), EstadoInscripcion.CONFIRMADA);
             Validar.que(datos.cupo() >= ocupados,
                     "El cupo no puede ser menor que los inscritos (" + ocupados + ").");
         }
@@ -100,14 +102,14 @@ public class EventoServicio {
         Evento evento = propio(id, usuario);
         Validar.que(!evento.isCancelado(), "El evento está cancelado.");
         Validar.que(!publicar || !evento.isFinalizado(), "No se puede publicar un evento finalizado.");
-        evento.cambiarEstado(publicar ? "PUBLICADO" : "BORRADOR");
+        evento.cambiarEstado(publicar ? EstadoEvento.PUBLICADO : EstadoEvento.BORRADOR);
         auditoria.registrar(usuario, publicar ? "PUBLICAR" : "DESPUBLICAR", "evento", id);
     }
 
     public void cancelar(int id, Usuario usuario) {
         Evento evento = propio(id, usuario);
         Validar.que(!evento.isFinalizado(), "No se puede cancelar un evento finalizado.");
-        evento.cambiarEstado("CANCELADO");
+        evento.cambiarEstado(EstadoEvento.CANCELADO);
         auditoria.registrar(usuario, "CANCELAR_EVENTO", "evento", id);
     }
 

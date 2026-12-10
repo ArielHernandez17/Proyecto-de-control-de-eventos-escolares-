@@ -28,7 +28,7 @@ public class Inscripcion {
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
-    private String estado = "CONFIRMADA";
+    private String estado = EstadoInscripcion.CONFIRMADA;
     @Column(name = "inscrito_en")
     private LocalDateTime inscritoEn = LocalDateTime.now();
     @Column(name = "cancelado_en")
@@ -45,13 +45,13 @@ public class Inscripcion {
     }
 
     public void reactivar() {
-        estado = "CONFIRMADA";
+        estado = EstadoInscripcion.CONFIRMADA;
         inscritoEn = LocalDateTime.now();
         canceladoEn = null;
     }
 
     public void cancelar() {
-        estado = "CANCELADA";
+        estado = EstadoInscripcion.CANCELADA;
         canceladoEn = LocalDateTime.now();
     }
 
@@ -61,5 +61,5 @@ public class Inscripcion {
     public String getEstado() { return estado; }
     public String getFecha() { return inscritoEn.format(LEGIBLE); }
     public boolean isAsistio() { return asistencias > 0; }
-    public boolean isConfirmada() { return "CONFIRMADA".equals(estado); }
+    public boolean isConfirmada() { return EstadoInscripcion.CONFIRMADA.equals(estado); }
 }

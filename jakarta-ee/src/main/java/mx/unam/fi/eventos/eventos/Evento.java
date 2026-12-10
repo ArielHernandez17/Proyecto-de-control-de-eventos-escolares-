@@ -15,7 +15,7 @@ public class Evento {
     private LocalDateTime inicio;
     private LocalDateTime fin;
     private int cupoMaximo;
-    private String estado = "BORRADOR";
+    private String estado = EstadoEvento.BORRADOR;
     private String categoria;
     private String organizador;
     private int inscritos;
@@ -48,8 +48,8 @@ public class Evento {
     public void setInscritos(int inscritos) { this.inscritos = inscritos; }
 
     public int getDisponibles() { return Math.max(0, cupoMaximo - inscritos); }
-    public boolean isPublicado() { return "PUBLICADO".equals(estado); }
-    public boolean isCancelado() { return "CANCELADO".equals(estado); }
+    public boolean isPublicado() { return EstadoEvento.PUBLICADO.equals(estado); }
+    public boolean isCancelado() { return EstadoEvento.CANCELADO.equals(estado); }
     public boolean isIniciado() { return inicio != null && !inicio.isAfter(LocalDateTime.now()); }
     public boolean isFinalizado() { return fin != null && fin.isBefore(LocalDateTime.now()); }
     public String getInicioTexto() { return inicio == null ? "" : inicio.format(LEGIBLE); }
