@@ -2,7 +2,9 @@
 
 Sistema web local para administrar eventos académicos: usuarios, eventos, inscripciones, asistencia y reportes.
 
-Proyecto Integrador Final · Programación Web Avanzada · Ingeniería en Computación · Facultad de Ingeniería, UNAM
+Proyecto Integrador Final · Temas Especiales de Programación 2 · Ingeniería en Computación · Facultad de Ingeniería, UNAM · Semestre 2027-1
+
+**Autores:** Ariel Hernández Velázquez y Kevin Cabrera · **Profesor:** Héctor Saldaña Aldana
 
 El mismo sistema está construido dos veces para demostrar una migración:
 
@@ -11,7 +13,7 @@ El mismo sistema está construido dos veces para demostrar una migración:
 | **Spring Boot** (recomendada) | Spring MVC, Spring Security, Spring Data JPA, Thymeleaf | http://localhost:8081/eventos |
 | **Jakarta EE** (original) | Servlets, JSP, JDBC, Tomcat 11 | http://localhost:8080/eventos |
 
-Ambas usan Java 21, Maven y la misma base de datos MariaDB.
+Ambas usan Java 21, Maven y la misma base de datos MariaDB. Se conservan las mismas rutas, reglas de negocio y pantallas para poder comparar la migración capa por capa (`docs/migracion/migracion-por-capas.md`).
 
 ## Qué puede hacer cada usuario
 
@@ -20,6 +22,18 @@ Ambas usan Java 21, Maven y la misma base de datos MariaDB.
 | Administrador | Todo: usuarios, eventos, inscripciones, asistencia, panel y reportes |
 | Organizador | Crear y administrar **sus** eventos, ver participantes, registrar asistencia y exportar CSV |
 | Participante | Ver eventos, inscribirse, cancelar y consultar su historial |
+
+## Estado de la verificación
+
+| Elemento | Resultado | Dónde |
+|---|---|---|
+| Jakarta EE: pruebas unitarias | 14 de 14 | Linux (JUnit 5) |
+| Jakarta EE: pruebas de punta a punta | 67 de 67 | Linux, Tomcat 10.1, MariaDB 10.11 |
+| Jakarta EE: `mvn clean package` | BUILD SUCCESS | Windows 11 |
+| Spring Boot: `mvn clean test` | 10 de 10, BUILD SUCCESS | Windows 11 |
+| Spring Boot: compilación y arranque | Funciona | Windows 11 |
+
+Las dos versiones también se compilan y prueban en GitHub Actions (`.github/workflows/build.yml`). Los resultados completos están en `evidencias/` y la auditoría de código en `docs/`.
 
 ---
 
@@ -176,6 +190,13 @@ evidencias/       Resultados de pruebas
 Contraseñas con BCrypt, autorización por rol en el servidor, protección CSRF, consultas parametrizadas y cambio del identificador de sesión al entrar. Detalle en `docs/seguridad/G1-G4-G7.md`.
 
 La etiqueta `jakarta-v0-linea-base` contiene fallas **introducidas a propósito** (G1, G4 y G7) para compararlas con `jakarta-v1-corregida`. Úsela solo en local; requiere los scripts de `database/baseline/`.
+
+## Mejoras futuras
+
+- Convertir los estados de eventos e inscripciones (hoy constantes de texto) en tipos enumerados.
+- Limitar los intentos fallidos de inicio de sesión.
+- Validar el esquema contra las entidades al arrancar (`spring.jpa.hibernate.ddl-auto=validate`).
+- Sustituir el valor `0` como "todos" en los filtros por un valor opcional.
 
 ## Autoría
 
